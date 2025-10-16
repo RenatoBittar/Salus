@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALUS - Sistema de Saúde</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            margin: 50px auto;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .logo-image {
+            width: 200px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(26, 107, 78, 0.1));
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2c5530;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(44, 85, 48, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 85, 48, 0.3);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .demo-info {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #0066cc;
+        }
+
+        .demo-info strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-title {
+            color: #2c5530;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .user-unit {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(44, 85, 48, 0.2);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            color: #2c5530;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Form Container Styles */
+        .form-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .form-header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-header h2 {
+            color: #2c5530;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .form-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #2c5530;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e1e5e9;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 85, 48, 0.3);
+        }
+
+        /* Patient Info Bar */
+        .patient-info-bar {
+            background: #2c5530;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .patient-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .patient-info-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .patient-info-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            margin-bottom: 20px;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #e1e5e9;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #2c5530;
+            border-bottom-color: #2c5530;
+        }
+
+        .tab-btn:hover {
+            color: #2c5530;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* History List */
+        .history-list {
+            list-style: none;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #2c5530;
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .history-item-date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .history-item-title {
+            font-weight: 600;
+            color: #2c5530;
+            margin-bottom: 5px;
+        }
+
+        .history-item-description {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Two Column Layout for Exames */
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .column-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .column-section h4 {
+            color: #2c5530;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .exam-result-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #e1e5e9;
+        }
+
+        .exam-result-header {
+            font-weight: 600;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+
+        .exam-result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .exam-result-row:last-child {
+            border-bottom: none;
+        }
+
+        .exam-result-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .exam-result-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .two-column-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .patient-info-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const unidadesPorMunicipio = {
+            'Araçariguama': [
+                'UBS Terra Baixa',
+                'UBS Cintra Gordinho',
+                'USF Vereador Osvaldo de Deus Correia',
+                'AME Araçariguama',
+                'CAPS Araçariguama'
+            ],
+            'Barueri': [
+                'UBS Armando Gonçalves de Freitas',
+                'UBS Drº Adauto Ribeiro',
+                'UBS Amaro José de Souza',
+                'UBS Benedito de Oliveira Crudo',
+                'UBS Cleuso de Oliveira'
+            ],
+            'Cajamar': [
+                'UBS Drª Izabel Gratiere',
+                'UBS Enfª Leontina Martins França',
+                'UBS Enfº Carlos Moreira da Silva',
+                'USF Panorama',
+                'USF Jordanésia',
+                'USF Vereador Joaquim Alves de Castro',
+                'USF Nadilia de Oliveira Santos',
+                'USF Maria Aparecida Missé',
+                'USF Edivaldo Soares Massagardi',
+                'USF Drª Maria de Lourdes Mendonça Bravo',
+                'USF Manoel Inácio da Silva',
+                'USF Belo Planalto',
+                'USF Carlos dos Santos',
+                'PA Vereador Luiz dos Santos Faria',
+                'CPAS Infanto Juvenil',
+                'CAPS Adulto',
+                'HMEAPO - Hospital Municipal Enfermeiro Antônio Policarpo de Oliveira'
+            ],
+            'Carapicuíba': [
+                'AME Carapicuíba',
+                'UBS Adauto Ribeiro',
+                'UBS Drº Eurico Souto Cabral',
+                'UBS Judith Andrade do Santos – Cohab II',
+                'UBS Joseph Alain Grimberg',
+                'UBS Florispina de Carvalho',
+                'UBS Raimundo Guedes',
+                'UBS Dom Ercilio Turco',
+                'UBS Vila Helena',
+                'UBS Elzir Maria de Jesus',
+                'UFS Vereadora Rosa Maria Teixeira',
+                'UFS Antônio Simões Pimentel',
+                'USF Ivanildes da Silva Santos',
+                'USF Natércio Silva Arruda',
+                'USF Vereador Marino Lima',
+                'NAIC - Núcleo de Atendimento de Infectologia de Carapicuíba',
+                'UPA PA Cohab II',
+                'UPA Pronto Socorro Infantil',
+                'UPA PA Bruno Covas',
+                'CAPS AD',
+                'CAPS Infanto Juvenil',
+                'CASP III',
+                'CAPS AD III',
+                'Policlínica Carapicuíba',
+                'HGC – Hospital Geral de Carapicuíba'
+            ],
+            'Cotia': [
+                'UBS Arco Íris',
+                'UBS ASSA',
+                'UBS Atalaia',
+                'UBS Água Espraiada',
+                'UBS Cachoeira',
+                'UBS Caputera',
+                'UBS Caucaia do Alto',
+                'UBS Jd. Coimbra',
+                'UBS Jd do Engenho',
+                'UBS Jd. Japão',
+                'UBS Jd. Das Oliveiras',
+                'UBS Jd. Petrópolis',
+                'UBS Jd. Sandra',
+                'UBS Jd. São Miguel',
+                'UBS Mendes',
+                'UBS Mirizola',
+                'UBS Mirante da Mata',
+                'UBS Morro Grande',
+                'UBS Parque Alexandra',
+                'UBS Parque São George',
+                'UBS Portão',
+                'UBS Rio Cotia',
+                'UBS Recanto Suave',
+                'UBS Santa Ângela',
+                'UBS São Vicente',
+                'UBS Turiguara',
+                'CAPS Adulto II',
+                'CAPS Infantil',
+                'CAPS AD',
+                'Residência Terapêutica I e II',
+                'Cefor I e II',
+                'Cefor V – Centro de Fisioterapia Caucaia',
+                'SAE/CTA - Serviço de Atendimento Especializado e Centro de Testagem e Aconselhamento',
+                'Clinica Mulher',
+                'PA São Jorge',
+                'PA Caucaia',
+                'UPA Atalaia',
+                'PS Infantil',
+                'HRC – Hospital Regional de Cotia'
+            ],
+            'Ibiúna': [
+                'PS Lageadinho',
+                'PS Verava',
+                'CAPS Infanto Juvenil',
+                'CAPS II',
+                'PS Campo Verde',
+                'PS Recreio',
+                'Centro Saúde II – DRº Arcy Bandeira',
+                'PS Dos Pintos',
+                'PS Carmo Messias',
+                'PS Capim Azedo',
+                'PS Gabriel',
+                'PS Ressaca',
+                'UBS Rosarial',
+                'PS Cupim',
+                'PS Morro Grande',
+                'PS Piai',
+                'PS Vargem do Salto',
+                'PS Paiol Pequeno',
+                'PS Paruru',
+                'Hospital Municipal de Ibiúna'
+            ],
+            'Itapevi': [
+                'USF Parque Suburbano',
+                'UBS III Cohab',
+                'USF jardim Vitápolis',
+                'UBS III Santa Rita I',
+                'USF Jardim Rosemary',
+                'UBS III Santa Rita II',
+                'UBS Jardim Briquet/Santa Cecília',
+                'UBS Cohab II Alto da Colina',
+                'USF Chácara Santa Cecília',
+                'UBS IV Jardim Rainha',
+                'USF Vila Glória',
+                'CAPS III',
+                'USF Ambuitá',
+                'UBS Jardim São Carlos',
+                'UBS Cardoso',
+                'CAPS III AD',
+                'CAPS II – Infanto Juvenil',
+                'SAE – Serviço Atendimento Especializado',
+                'CRSM – Centro de Referência da Saúde da Mulher',
+                'Pronto Socorro Municipal de Itapevi',
+                'Pronto Socorro Engenheiro Drº. Cardoso',
+                'Pronto Socorro e Ambulatório Amador Bueno',
+                'HGI – Hospital Geral Itapevi'
+            ],
+            'Itu': [
+                'UBS 1 – Drº Carlos Vasconcelos Prado',
+                'UBS 2 – José Maria Vicente',
+                'UBS 3 – Maria Cecília Meneghini',
+                'UBS 4 – Drº Alcides Rodrigues',
+                'UBS 5 – Tristão Bauer',
+                'UBS 6 – Agostinho Neto',
+                'UBS 7 – Drº Sebastião de Moares',
+                'UBS 8 – Drº Cid Ferraz do Amaral',
+                'UBS 9 – Maria de Lourdes Pinheiro Passos',
+                'UBS 10 – Drº Alberto Sabin',
+                'UBS 11 – Frei Pascasio Rettler',
+                'UBS 12 – Drº Emílio Chierighini',
+                'US 13 – Drº Cláudio Fruel',
+                'UBS 14 – Cabo Santo',
+                'UBS 15 – Drº Hélio Chierighini',
+                'UBS 16 – José Roberto da Cruz',
+                'UBS 17 – Espaço Saúde',
+                'UPA 24 Hs',
+                'PAM – Pronto Atendimento Municipal',
+                'AEM – Ambulatório de Especialidades Médicas I – Drº Virgilio Pereira Souza Lima',
+                'AMI – Ambulatório de Moléstia Infecciosa – Maria Helena Corrêa Pompeu',
+                'CRM – Centro de Referência da Mulher – Maria de Lourdes Xavier Simoni',
+                'CAIME – Centro de Atendimento ao Idoso Municipal Especializado',
+                'Centro de Fisioterapia – Unidade 1 – Pilates',
+                'Centro Especializado Odontológico',
+                'Hospital Municipal',
+                'Hospital da Criança'
+            ],
+            'Jandira': [
+                'UBS Alvorada',
+                'UBS Analândia',
+                'UBS Brotinho',
+                'UBS Vila Eunice',
+                'UBS Fátima',
+                'UBS Gabriela',
+                'UBS Tereza',
+                'UBS Ouro Verde',
+                'UBS Sagrado',
+                'UBS Vale do Sol',
+                'CRM – Centro Referência da Mulher',
+                'CAPS',
+                'CRH – Centro de Reabilitação Humana',
+                'AME Jandira',
+                'CED – Centro de Espacialidades e Diagnóstico',
+                'UPA 24 Horas',
+                'Hospital e Maternidade Nova Vida'
+            ],
+            'Osasco': [
+                'UBS Anunciata de Lucia',
+                'UBS Carmeno Naghy',
+                'UBS Carolina Maria de Jesus',
+                'UBS Darcy Alves Evangel Robalinho',
+                'UBS Drº Adauto Ribeiro',
+                'UBS Eliomar Reis de Oliveira',
+                'UBS Emília Cosme Cerqueira',
+                'UBS Francisca Lima de Lira',
+                'UBS Francisco Dias da Silva',
+                'UBS Getulino José Dias',
+                'UBS Guilhermina de Nóbrega Abreu',
+                'UBS Helena Marrey',
+                'UBS Irmã Agueda Maria Jaime',
+                'UBS José Francisco Rezende',
+                'UBS José Groff',
+                'UBS José Guimarães de Abreu',
+                'UBS José Hilario dos Santos',
+                'UBS Adalgiza Correia Soares',
+                'UBS José Sabino Ferreira',
+                'UBS Laurinda Rodolfo Rubo',
+                'UBS Lia Buarque Macedo Gasparine',
+                'UBS Luciano Rodrigues Costa',
+                'UBS Vila Menck',
+                'UBS Maria do Socorro Bezerra Patrício',
+                'UBS Maria Gatti Giglio',
+                'UBS Maria Girade Cury',
+                'UBS Maria Pia de Oliveira',
+                'UBS Neyde Alves da Silva',
+                'UBS Oduvaldo Maglio',
+                'UBS Otacílio Firmino Lopes',
+                'UBS Padre Guerrino Riciotti',
+                'UBS Raimunda Cavalcante de Souza',
+                'UBS Santa Gema Galgani',
+                'UBS Santa Maria Goretti',
+                'UBS Silvio João Luiz de Lúcia',
+                'UBS Vasco da Rocha Leão',
+                'Centro de Especialidades Odontológicas',
+                'CAI Único Gallafrio',
+                'CAI Padre Rafael Bussato',
+                'AD – Serviço de Atenção Domiciliar',
+                'UPA José Campos Barreto',
+                'UPA José Santos Sasso',
+                'UPA Vicente Missiano',
+                'CAPS Infanto Juvenil',
+                'CAPS Adulto',
+                'CAPS AD',
+                'Casa Adolescente',
+                'Policlínica Pedro Batista Bonin',
+                'Policlínica Dona Leonil Crê Bortolosso',
+                'PS Drº Conrado Cesarino Nuvolni (Santo Antônio)',
+                'PS André Sacco – Pestana',
+                'PS Drº Osmar Mesquita – Helena Maria',
+                'PS Drº Antônio Flávio França – Rochdale',
+                'PS José Ibrahin – Jd. D\'Abril',
+                'PS Fenellon Guedes Pereira (Ayrosa I)',
+                'Hospital Municipal Antônio Giglio',
+                'Hospital Municipal e Maternidade Amador Aguiar'
+            ],
+            'Pirapora do Bom Jesus': [
+                'USF I – Drº Flavio de Moraes dias',
+                'USF II – Drª Célia Maria Brito Salgado',
+                'USF III – Arlinda Maria de Jesus',
+                'USF IV – Benedito Pereira da Silva',
+                'AME – Pedro Damen',
+                'PA – Benedito Zeferino da Silva'
+            ],
+            'Santana de Parnaíba': [
+                'AME Jardim Frediani',
+                'CAPS AD - Travessia',
+                'CAPS – Alvorecer',
+                'CAPS Infanto Juvenil – Jd. Frediani',
+                'CEFIS',
+                'Centro da Saúde da Mulher Parnaibana',
+                'PAM Santa Ana',
+                'UPA Fazendinha',
+                'UBS Alphaville/Tamboré',
+                'UBS Chácara das Garças',
+                'UBS Drª Katia Kohler',
+                'UBS Colinas da Anhanguera',
+                'UBS Drª Roseli Folchini Boross',
+                'UBS Diego de Lima Camilo',
+                'UBS Drº Álvaro Ribeiro',
+                'UBS Limério Cardoso Borchat',
+                'UBS Ingaí',
+                'UBS Sítio do Morro',
+                'UPA Fazendinha',
+                'USA Fazendinha',
+                'USA Parque Santana',
+                'USA São Pedro',
+                'PSI – Pronto-Socorro Infantil',
+                'Hospital e Maternidade Municipal Santa Ana'
+            ],
+            'São Roque': [
+                'USF Carmo',
+                'CS – Centro Saúde II – Drº José Carvalho Brito',
+                'UBS Guaçu',
+                'UBS Central',
+                'PSF – Posto da Saúde da Família de Mailasqui',
+                'PS Vila Nova São Roque',
+                'PS Saboó',
+                'CAPS Vila Santa Rita',
+                'Hospital e Maternidade Sotero de Souza (Santa Casa)'
+            ],
+            'Vargem Grande Paulista': [
+                'UBS Bela Vista',
+                'UBS São Lucas',
+                'UBS Tijuco Preto',
+                'UBS São Judas',
+                'UBS Pq. Do Agreste',
+                'UBS Ruth Maria',
+                'UBS Portão Vermelho',
+                'UBS Jardim Margarida',
+                'PA Luiz Gonzaga da Rocha',
+                'AME Bela Vista',
+                'Centro de Especialidades Bela Vista',
+                'CRF – Centro de Referência de Fisioterapia – Drª Maria Virginia Rubin Celis',
+                'CRM – Centro de Referência da Mulher – ANA Lucia Pacífico',
+                'CAPS Izilda Maria da Siva',
+                'Hospital Yes de Vargem Grande Paulista – Parceria Pública-Privada'
+            ]
+        };
+
+        const LoginForm = ({ onLogin }) => {
+            const [formData, setFormData] = useState({
+                municipio: '',
+                unidadeSaude: '',
+                tipoCodigo: '',
+                numeroCodigo: '',
+                perfil: '',
+                senha: ''
+            });
+            
+            const [unidadesOptions, setUnidadesOptions] = useState([]);
+            const [alert, setAlert] = useState(null);
+            const [isLoading, setIsLoading] = useState(false);
+
+            const municipios = [
+                'Araçariguama',
+                'Barueri', 
+                'Cajamar',
+                'Carapicuíba',
+                'Cotia',
+                'Ibiúna',
+                'Itapevi',
+                'Itu',
+                'Jandira',
+                'Osasco',
+                'Pirapora do Bom Jesus',
+                'Santana de Parnaíba',
+                'São Roque',
+                'Vargem Grande Paulista'
+            ];
+
+            useEffect(() => {
+                if (formData.municipio) {
+                    setUnidadesOptions(unidadesPorMunicipio[formData.municipio] || []);
+                } else {
+                    setUnidadesOptions([]);
+                }
+            }, [formData.municipio]);
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+                if (alert) setAlert(null);
+            };
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setIsLoading(true);
+                
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                if (formData.numeroCodigo === '12345678' && formData.senha === '123@123') {
+                    setAlert({
+                        type: 'success',
+                        message: `Login realizado com sucesso! Bem-vindo ao sistema SALUS.`
+                    });
+                    
+                    setTimeout(() => {
+                        onLogin({
+                            municipio: formData.municipio,
+                            unidadeSaude: formData.unidadeSaude,
+                            perfil: formData.perfil,
+                            nome: 'Usuário Teste'
+                        });
+                    }, 1500);
+                } else {
+                    setAlert({
+                        type: 'error',
+                        message: 'Código de acesso ou senha incorretos. Tente novamente.'
+                    });
+                }
+                setIsLoading(false);
+            };
+
+            return (
+                <div className="login-container">
+                    <div className="logo-container">
+                        <img 
+                            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMjAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgwIiBmaWxsPSJ3aGl0ZSIvPgo8IS0tIFRleHRvIFNBTFVTIC0tPgo8dGV4dCB4PSIxMDAiIHk9IjM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMUE2QjRFIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZXR0ZXItc3BhY2luZz0iNHB4Ij5TQUxVUzwvdGV4dD4KPCEtLSBUZXh0byBTaXN0ZW1hIGRlIFNhdWRlIC0tPgo8dGV4dCB4PSIxMDAiIHk9IjU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMUE2QjRFIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIzcHgiIHRleHQtdHJhbnNmb3JtPSJ1cHBlcmNhc2UiPlNJU1RFTUEgREUgU0FVREU8L3RleHQ+Cjwvc3ZnPgo=" 
+                            alt="Logo SALUS Sistema de Saúde" 
+                            className="logo-image"
+                        />
+                    </div>
+
+                    <form onSubmit={handleSubmit}>
+                        {alert && (
+                            <div className={`alert alert-${alert.type}`}>
+                                {alert.message}
+                            </div>
+                        )}
+
+                        <div className="form-group">
+                            <label htmlFor="municipio">Município *</label>
+                            <select
+                                id="municipio"
+                                name="municipio"
+                                className="form-control"
+                                value={formData.municipio}
+                                onChange={handleChange}
+                                required
+                            >
+                                <option value="">Selecione o município</option>
+                                {municipios.map(municipio => (
+                                    <option key={municipio} value={municipio}>
+                                        {municipio}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="unidadeSaude">Unidade de Saúde *</label>
+                            <select
+                                id="unidadeSaude"
+                                name="unidadeSaude"
+                                className="form-control"
+                                value={formData.unidadeSaude}
+                                onChange={handleChange}
+                                required
+                                disabled={!formData.municipio}
+                            >
+                                <option value="">Selecione a unidade</option>
+                                {unidadesOptions.map(unidade => (
+                                    <option key={unidade} value={unidade}>
+                                        {unidade}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="tipoCodigo">Tipo de Código *</label>
+                            <select
+                                id="tipoCodigo"
+                                name="tipoCodigo"
+                                className="form-control"
+                                value={formData.tipoCodigo}
+                                onChange={handleChange}
+                                required
+                            >
+                                <option value="">Selecione o tipo</option>
+                                <option value="CPF">CPF</option>
+                                <option value="CRM">CRM</option>
+                                <option value="Matricula">Matrícula</option>
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="numeroCodigo">Número do Código *</label>
+                            <input
+                                type="text"
+                                id="numeroCodigo"
+                                name="numeroCodigo"
+                                className="form-control"
+                                placeholder="Digite seu código de acesso"
+                                value={formData.numeroCodigo}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="perfil">Perfil de Acesso *</label>
+                            <select
+                                id="perfil"
+                                name="perfil"
+                                className="form-control"
+                                value={formData.perfil}
+                                onChange={handleChange}
+                                required
+                            >
+                                <option value="">Selecione o perfil</option>
+                                <option value="Paciente">Paciente</option>
+                                <option value="Médico">Médico</option>
+                                <option value="Enfermeiro">Enfermeiro</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="senha">Senha *</label>
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                className="form-control"
+                                placeholder="Digite sua senha"
+                                value={formData.senha}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            className="btn-login"
+                            disabled={isLoading}
+                        >
+                            {isLoading ? 'Entrando...' : 'Entrar no Sistema'}
+                        </button>
+                    </form>
+
+                    <div className="demo-info">
+                        <strong>Dados para teste:</strong>
+                        Código de Acesso: 12345678<br/>
+                        Senha: 123@123
+                    </div>
+                </div>
+            );
+        };
+
+        const Dashboard = ({ userData, onNavigate, onLogout }) => {
+            return (
+                <div className="dashboard-container">
+                    <div className="dashboard-header">
+                        <div>
+                            <div className="dashboard-title">SALUS - Sistema de Saúde</div>
+                        </div>
+                        <div className="user-info">
+                            <div className="user-name">{userData.nome}</div>
+                            <div className="user-unit">{userData.unidadeSaude}</div>
+                            <div className="user-unit">{userData.municipio}</div>
+                            <button className="logout-btn" onClick={onLogout}>Sair</button>
+                        </div>
+                    </div>
+
+                    <div className="dashboard-grid">
+                        <div className="dashboard-card" onClick={() => onNavigate('ficha')}>
+                            <div className="card-icon">📋</div>
+                            <div className="card-title">Ficha Cadastral</div>
+                            <div className="card-description">Cadastro e atualização de pacientes</div>
+                        </div>
+
+                        <div className="dashboard-card" onClick={() => onNavigate('informacoes')}>
+                            <div className="card-icon">🏥</div>
+                            <div className="card-title">Informações Saúde</div>
+                            <div className="card-description">Dados de saúde e histórico médico</div>
+                        </div>
+
+                        <div className="dashboard-card" onClick={() => onNavigate('registro')}>
+                            <div className="card-icon">📝</div>
+                            <div className="card-title">Registro Clínico</div>
+                            <div className="card-description">Consultas e histórico clínico</div>
+                        </div>
+
+                        <div className="dashboard-card" onClick={() => onNavigate('procedimento')}>
+                            <div className="card-icon">💊</div>
+                            <div className="card-title">Procedimento Exames</div>
+                            <div className="card-description">Prescrições e procedimentos</div>
+                        </div>
+
+                        <div className="dashboard-card" onClick={() => onNavigate('exames')}>
+                            <div className="card-icon">🔬</div>
+                            <div className="card-title">Exames</div>
+                            <div className="card-description">Resultados e histórico de exames</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const FichaCadastral = ({ onBack }) => {
+            return (
+                <div className="form-container">
+                    <div className="form-header">
+                        <button className="back-btn" onClick={onBack}>← Voltar</button>
+                        <h2>Ficha Cadastral</h2>
+                    </div>
+
+                    <div className="form-content">
+                        <form>
+                            <div className="form-section">
+                                <h3>Dados Pessoais</h3>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Nome Completo *</label>
+                                        <input type="text" className="form-control" defaultValue="João da Silva Santos" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Data de Nascimento *</label>
+                                        <input type="date" className="form-control" defaultValue="1985-03-15" />
+                                    </div>
+                                </div>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>CPF *</label>
+                                        <input type="text" className="form-control" defaultValue="123.456.789-00" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>RG *</label>
+                                        <input type="text" className="form-control" defaultValue="12.345.678-9" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Sexo *</label>
+                                        <select className="form-control" defaultValue="Masculino">
+                                            <option>Masculino</option>
+                                            <option>Feminino</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="form-section">
+                                <h3>Contato</h3>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Telefone *</label>
+                                        <input type="tel" className="form-control" defaultValue="(11) 98765-4321" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Email</label>
+                                        <input type="email" className="form-control" defaultValue="joao.silva@email.com" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="form-section">
+                                <h3>Endereço</h3>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>CEP *</label>
+                                        <input type="text" className="form-control" defaultValue="06500-000" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Logradouro *</label>
+                                        <input type="text" className="form-control" defaultValue="Rua das Flores" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Número *</label>
+                                        <input type="text" className="form-control" defaultValue="123" />
+                                    </div>
+                                </div>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Complemento</label>
+                                        <input type="text" className="form-control" defaultValue="Apto 45" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Bairro *</label>
+                                        <input type="text" className="form-control" defaultValue="Centro" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Cidade *</label>
+                                        <input type="text" className="form-control" defaultValue="Santana de Parnaíba" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" className="submit-btn">Salvar Dados</button>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+
+        const InformacoesSaude = ({ onBack }) => {
+            return (
+                <div className="form-container">
+                    <div className="form-header">
+                        <button className="back-btn" onClick={onBack}>← Voltar</button>
+                        <h2>Informações de Saúde</h2>
+                    </div>
+
+                    <div className="form-content">
+                        <form>
+                            <div className="form-section">
+                                <h3>Dados Gerais de Saúde</h3>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Tipo Sanguíneo</label>
+                                        <select className="form-control" defaultValue="O+">
+                                            <option>A+</option>
+                                            <option>A-</option>
+                                            <option>B+</option>
+                                            <option>B-</option>
+                                            <option>AB+</option>
+                                            <option>AB-</option>
+                                            <option>O+</option>
+                                            <option>O-</option>
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Peso (kg)</label>
+                                        <input type="number" className="form-control" defaultValue="75" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Altura (cm)</label>
+                                        <input type="number" className="form-control" defaultValue="175" />
+                                    </div>
+                                </div>
+                                <div className="form-row">
+                                    <div className="form-group form-group-full">
+                                        <label>Alergias</label>
+                                        <textarea className="form-control" defaultValue="Penicilina, Dipirona"></textarea>
+                                    </div>
+                                </div>
+                                <div className="form-row">
+                                    <div className="form-group form-group-full">
+                                        <label>Medicamentos em Uso</label>
+                                        <textarea className="form-control" defaultValue="Losartana 50mg - 1x ao dia"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="form-section">
+                                <h3>Avaliação Física</h3>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Pressão Arterial</label>
+                                        <input type="text" className="form-control" defaultValue="120/80 mmHg" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Frequência Cardíaca</label>
+                                        <input type="text" className="form-control" defaultValue="72 bpm" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Temperatura</label>
+                                        <input type="text" className="form-control" defaultValue="36.5°C" />
+                                    </div>
+                                </div>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Saturação O2</label>
+                                        <input type="text" className="form-control" defaultValue="98%" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Glicemia</label>
+                                        <input type="text" className="form-control" defaultValue="95 mg/dL" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>IMC</label>
+                                        <input type="text" className="form-control" defaultValue="24.5" readOnly />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" className="submit-btn">Salvar Informações</button>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+
+        const RegistroClinico = ({ onBack }) => {
+            const [activeTab, setActiveTab] = useState('agendamento');
+
+            return (
+                <div className="form-container">
+                    <div className="form-header">
+                        <button className="back-btn" onClick={onBack}>← Voltar</button>
+                        <h2>Registro Clínico</h2>
+                    </div>
+
+                    <div className="patient-info-bar">
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">Paciente</span>
+                            <span className="patient-info-value">João da Silva Santos</span>
+                        </div>
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">CPF</span>
+                            <span className="patient-info-value">123.456.789-00</span>
+                        </div>
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">Data Nasc.</span>
+                            <span className="patient-info-value">15/03/1985</span>
+                        </div>
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">Idade</span>
+                            <span className="patient-info-value">38 anos</span>
+                        </div>
+                    </div>
+
+                    <div className="form-content">
+                        <div className="tabs-container">
+                            <div className="tabs-header">
+                                <button 
+                                    className={`tab-btn ${activeTab === 'agendamento' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('agendamento')}
+                                >
+                                    Agendamento Consultas & Exames
+                                </button>
+                                <button 
+                                    className={`tab-btn ${activeTab === 'historico' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('historico')}
+                                >
+                                    Histórico Clínico/Consultas
+                                </button>
+                                <button 
+                                    className={`tab-btn ${activeTab === 'ocorrencias' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('ocorrencias')}
+                                >
+                                    Ocorrências
+                                </button>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'agendamento' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Próximos Agendamentos</h3>
+                                    <ul className="history-list">
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Consulta Cardiologia</span>
+                                                <span className="history-item-date">20/10/2025 - 14:00</span>
+                                            </div>
+                                            <div className="history-item-description">
+                                                Dr. Carlos Mendes - Consultório 3
+                                            </div>
+                                        </li>
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Exame de Sangue</span>
+                                                <span className="history-item-date">25/10/2025 - 08:00</span>
+                                            </div>
+                                            <div className="history-item-description">
+                                                Laboratório Central - Jejum de 12 horas
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'historico' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Histórico de Consultas</h3>
+                                    <ul className="history-list">
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Consulta Clínica Geral</span>
+                                                <span className="history-item-date">05/10/2025</span>
+                                            </div>
+                                            <div className="history-item-description">
+                                                Dr. Maria Santos - Checkup de rotina. Pressão arterial normal. Solicitados exames laboratoriais.
+                                            </div>
+                                        </li>
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Consulta Cardiologia</span>
+                                                <span className="history-item-date">15/09/2025</span>
+                                            </div>
+                                            <div className="history-item-description">
+                                                Dr. Carlos Mendes - Acompanhamento hipertensão. Ajuste de medicação.
+                                            </div>
+                                        </li>
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Consulta Oftalmologia</span>
+                                                <span className="history-item-date">10/08/2025</span>
+                                            </div>
+                                            <div className="history-item-description">
+                                                Dra. Ana Paula - Avaliação visual. Prescrição de óculos atualizada.
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'ocorrencias' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Registro de Ocorrências</h3>
+                                    <ul className="history-list">
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Reação Alérgica</span>
+                                                <span className="history-item-date">12/07/2025</span>
+                                            </div>
+                                            <div className="history-item-description">
+                                                Paciente apresentou reação alérgica leve à Dipirona. Medicação suspensa e incluída na lista de alergias.
+                                            </div>
+                                        </li>
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Atendimento de Urgência</span>
+                                                <span className="history-item-date">03/05/2025</span>
+                                            </div>
+                                            <div className="history-item-description">
+                                                Paciente atendido na UPA com dor torácica. Exames realizados descartaram IAM. Alta após observação.
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ProcedimentoExames = ({ onBack }) => {
+            const [activeTab, setActiveTab] = useState('anamnese');
+
+            return (
+                <div className="form-container">
+                    <div className="form-header">
+                        <button className="back-btn" onClick={onBack}>← Voltar</button>
+                        <h2>Procedimento Exames</h2>
+                    </div>
+
+                    <div className="patient-info-bar">
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">Paciente</span>
+                            <span className="patient-info-value">João da Silva Santos</span>
+                        </div>
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">CPF</span>
+                            <span className="patient-info-value">123.456.789-00</span>
+                        </div>
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">Data Nasc.</span>
+                            <span className="patient-info-value">15/03/1985</span>
+                        </div>
+                    </div>
+
+                    <div className="form-content">
+                        <div className="tabs-container">
+                            <div className="tabs-header">
+                                <button 
+                                    className={`tab-btn ${activeTab === 'anamnese' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('anamnese')}
+                                >
+                                    Anamnese Diagnóstico Tratamento
+                                </button>
+                                <button 
+                                    className={`tab-btn ${activeTab === 'prescricao' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('prescricao')}
+                                >
+                                    Prescrição Médica
+                                </button>
+                                <button 
+                                    className={`tab-btn ${activeTab === 'solicitacao' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('solicitacao')}
+                                >
+                                    Solicitação Internação & Cirurgia
+                                </button>
+                                <button 
+                                    className={`tab-btn ${activeTab === 'pedidos' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('pedidos')}
+                                >
+                                    Pedidos Exames
+                                </button>
+                                <button 
+                                    className={`tab-btn ${activeTab === 'atestado' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('atestado')}
+                                >
+                                    Atestado Médico
+                                </button>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'anamnese' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Anamnese</h3>
+                                    <div className="form-group">
+                                        <label>Queixa Principal</label>
+                                        <textarea className="form-control" defaultValue="Dor de cabeça há 3 dias"></textarea>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>História da Doença Atual</label>
+                                        <textarea className="form-control" defaultValue="Paciente relata cefaleia frontal iniciada há 3 dias, de intensidade moderada, sem irradiação."></textarea>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Diagnóstico</label>
+                                        <textarea className="form-control" defaultValue="Cefaleia tensional"></textarea>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Conduta/Tratamento</label>
+                                        <textarea className="form-control" defaultValue="Prescrição de analgésico. Orientações sobre repouso e hidratação."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'prescricao' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Prescrição Médica</h3>
+                                    <ul className="history-list">
+                                        <li className="history-item">
+                                            <div className="history-item-title">Paracetamol 500mg</div>
+                                            <div className="history-item-description">
+                                                1 comprimido de 8 em 8 horas por 5 dias, se dor
+                                            </div>
+                                        </li>
+                                        <li className="history-item">
+                                            <div className="history-item-title">Losartana 50mg</div>
+                                            <div className="history-item-description">
+                                                1 comprimido pela manhã, uso contínuo
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'solicitacao' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Solicitações</h3>
+                                    <div className="form-group">
+                                        <label>Tipo de Solicitação</label>
+                                        <select className="form-control">
+                                            <option>Selecione...</option>
+                                            <option>Internação</option>
+                                            <option>Cirurgia</option>
+                                            <option>Encaminhamento</option>
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Justificativa</label>
+                                        <textarea className="form-control" placeholder="Descreva a justificativa..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'pedidos' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Pedidos de Exames</h3>
+                                    <ul className="history-list">
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Hemograma Completo</span>
+                                                <span className="history-item-date">Solicitado em 05/10/2025</span>
+                                            </div>
+                                            <div className="history-item-description">Status: Pendente realização</div>
+                                        </li>
+                                        <li className="history-item">
+                                            <div className="history-item-header">
+                                                <span className="history-item-title">Glicemia de Jejum</span>
+                                                <span className="history-item-date">Solicitado em 05/10/2025</span>
+                                            </div>
+                                            <div className="history-item-description">Status: Pendente realização</div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className={`tab-content ${activeTab === 'atestado' ? 'active' : ''}`}>
+                                <div className="form-section">
+                                    <h3>Atestado Médico</h3>
+                                    <div className="form-group">
+                                        <label>Dias de Afastamento</label>
+                                        <input type="number" className="form-control" placeholder="Número de dias" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>CID</label>
+                                        <input type="text" className="form-control" placeholder="Código CID" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Observações</label>
+                                        <textarea className="form-control" placeholder="Observações adicionais..."></textarea>
+                                    </div>
+                                    <button className="submit-btn">Gerar Atestado</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const Exames = ({ onBack }) => {
+            return (
+                <div className="form-container">
+                    <div className="form-header">
+                        <button className="back-btn" onClick={onBack}>← Voltar</button>
+                        <h2>Exames</h2>
+                    </div>
+
+                    <div className="patient-info-bar">
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">Paciente</span>
+                            <span className="patient-info-value">João da Silva Santos</span>
+                        </div>
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">CPF</span>
+                            <span className="patient-info-value">123.456.789-00</span>
+                        </div>
+                        <div className="patient-info-item">
+                            <span className="patient-info-label">Data Nasc.</span>
+                            <span className="patient-info-value">15/03/1985</span>
+                        </div>
+                    </div>
+
+                    <div className="form-content">
+                        <div className="two-column-layout">
+                            <div className="column-section">
+                                <h4>Resultados</h4>
+                                <div className="exam-result-item">
+                                    <div className="exam-result-header">Hemograma Completo - 01/10/2025</div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Hemácias</span>
+                                        <span className="exam-result-value">4.8 milhões/mm³</span>
+                                    </div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Hemoglobina</span>
+                                        <span className="exam-result-value">14.5 g/dL</span>
+                                    </div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Leucócitos</span>
+                                        <span className="exam-result-value">7,200/mm³</span>
+                                    </div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Plaquetas</span>
+                                        <span className="exam-result-value">250,000/mm³</span>
+                                    </div>
+                                </div>
+
+                                <div className="exam-result-item">
+                                    <div className="exam-result-header">Glicemia de Jejum - 01/10/2025</div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Glicose</span>
+                                        <span className="exam-result-value">95 mg/dL</span>
+                                    </div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Valor de Referência</span>
+                                        <span className="exam-result-value">70-100 mg/dL</span>
+                                    </div>
+                                </div>
+
+                                <div className="exam-result-item">
+                                    <div className="exam-result-header">Colesterol Total - 01/10/2025</div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Colesterol Total</span>
+                                        <span className="exam-result-value">185 mg/dL</span>
+                                    </div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">HDL</span>
+                                        <span className="exam-result-value">55 mg/dL</span>
+                                    </div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">LDL</span>
+                                        <span className="exam-result-value">110 mg/dL</span>
+                                    </div>
+                                    <div className="exam-result-row">
+                                        <span className="exam-result-label">Triglicerídeos</span>
+                                        <span className="exam-result-value">100 mg/dL</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="column-section">
+                                <h4>Históricos</h4>
+                                <ul className="history-list">
+                                    <li className="history-item">
+                                        <div className="history-item-header">
+                                            <span className="history-item-title">Hemograma Completo</span>
+                                            <span className="history-item-date">01/10/2025</span>
+                                        </div>
+                                        <div className="history-item-description">
+                                            Resultado: Normal<br/>
+                                            Médico: Dra. Maria Santos
+                                        </div>
+                                    </li>
+                                    <li className="history-item">
+                                        <div className="history-item-header">
+                                            <span className="history-item-title">Glicemia de Jejum</span>
+                                            <span className="history-item-date">01/10/2025</span>
+                                        </div>
+                                        <div className="history-item-description">
+                                            Resultado: Normal<br/>
+                                            Médico: Dra. Maria Santos
+                                        </div>
+                                    </li>
+                                    <li className="history-item">
+                                        <div className="history-item-header">
+                                            <span className="history-item-title">Colesterol Total</span>
+                                            <span className="history-item-date">01/10/2025</span>
+                                        </div>
+                                        <div className="history-item-description">
+                                            Resultado: Normal<br/>
+                                            Médico: Dra. Maria Santos
+                                        </div>
+                                    </li>
+                                    <li className="history-item">
+                                        <div className="history-item-header">
+                                            <span className="history-item-title">Raio-X Tórax</span>
+                                            <span className="history-item-date">15/08/2025</span>
+                                        </div>
+                                        <div className="history-item-description">
+                                            Resultado: Sem alterações<br/>
+                                            Médico: Dr. Carlos Mendes
+                                        </div>
+                                    </li>
+                                    <li className="history-item">
+                                        <div className="history-item-header">
+                                            <span className="history-item-title">Eletrocardiograma</span>
+                                            <span className="history-item-date">15/08/2025</span>
+                                        </div>
+                                        <div className="history-item-description">
+                                            Resultado: Ritmo sinusal normal<br/>
+                                            Médico: Dr. Carlos Mendes
+                                        </div>
+                                    </li>
+                                    <li className="history-item">
+                                        <div className="history-item-header">
+                                            <span className="history-item-title">Hemograma Completo</span>
+                                            <span className="history-item-date">10/06/2025</span>
+                                        </div>
+                                        <div className="history-item-description">
+                                            Resultado: Normal<br/>
+                                            Médico: Dra. Maria Santos
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [isLoggedIn, setIsLoggedIn] = useState(false);
+            const [userData, setUserData] = useState(null);
+            const [currentScreen, setCurrentScreen] = useState('dashboard');
+
+            const handleLogin = (data) => {
+                setUserData(data);
+                setIsLoggedIn(true);
+            };
+
+            const handleLogout = () => {
+                setIsLoggedIn(false);
+                setUserData(null);
+                setCurrentScreen('dashboard');
+            };
+
+            const handleNavigate = (screen) => {
+                setCurrentScreen(screen);
+            };
+
+            const handleBack = () => {
+                setCurrentScreen('dashboard');
+            };
+
+            if (!isLoggedIn) {
+                return <LoginForm onLogin={handleLogin} />;
+            }
+
+            if (currentScreen === 'dashboard') {
+                return <Dashboard userData={userData} onNavigate={handleNavigate} onLogout={handleLogout} />;
+            }
+
+            if (currentScreen === 'ficha') {
+                return <FichaCadastral onBack={handleBack} />;
+            }
+
+            if (currentScreen === 'informacoes') {
+                return <InformacoesSaude onBack={handleBack} />;
+            }
+
+            if (currentScreen === 'registro') {
+                return <RegistroClinico onBack={handleBack} />;
+            }
+
+            if (currentScreen === 'procedimento') {
+                return <ProcedimentoExames onBack={handleBack} />;
+            }
+
+            if (currentScreen === 'exames') {
+                return <Exames onBack={handleBack} />;
+            }
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
